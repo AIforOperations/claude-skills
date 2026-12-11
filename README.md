@@ -7,15 +7,16 @@ Production-tested skills for [Claude Code](https://claude.ai/claude-code). Drop 
 | Skill | Description |
 |---|---|
 | [n8n-builder](n8n-builder/) | Build, deploy, and manage n8n workflows via the REST API. Includes 89 pre-built node snippets, a deploy script, and API rules. |
+| [sales_intelligence](sales_intelligence/) | Research a prospect before a sales call: negative reviews, website gaps and sector benchmarks, each mapped to what you sell, written up as a one-page call brief with discovery questions. |
 | [reddit-to-ad-copy](reddit-to-ad-copy/) | Scrape Reddit via Apify, generate ad concepts through a Concept Engine, and write full Native MSL Facebook ad copy. Includes headline and image prompt generation. |
 
 ## Installation
 
-1. Copy the skill folder into your project's `.claude/skills/` directory:
-   ```bash
-   cp -r n8n-builder /path/to/your/project/.claude/skills/
-   ```
-2. Follow the setup instructions in the skill's README.
+```bash
+git clone https://github.com/AIforOperations/claude-skills && cp -r claude-skills/sales_intelligence ~/.claude/skills/
+```
+
+Swap `sales_intelligence` for any skill folder above. Use `.claude/skills/` inside a project instead of `~/.claude/skills/` to keep a skill to that project. Then ask Claude Code, for example: "research acme.com before my sales call".
 
 ## What are Claude Code skills?
 
@@ -28,6 +29,10 @@ Each skill in this repo includes:
 ## Contributing
 
 Found a bug or want to add a skill? Open an issue or PR.
+
+## About
+
+Built by [AIforOperations](https://aiforoperations.io). We build AI systems for small businesses and show each one working at [aiforoperations.io/work](https://aiforoperations.io/work). Free n8n templates: [AIforOperations/n8n-workflows](https://github.com/AIforOperations/n8n-workflows).
 
 ## License
 
