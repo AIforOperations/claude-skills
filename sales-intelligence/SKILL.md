@@ -62,3 +62,7 @@ The full research dump goes to `work/<client>/intel.md`. Keep the brief under ab
 - Client research stays in `work/<client>/`. Never commit it to a public repo.
 - Writing: plain and direct, no filler words. The brief should sound like a sharp colleague, not a report.
 - Report Apify spend at the end of every run.
+
+---
+
+Made by AIforOperations (https://aiforoperations.io).

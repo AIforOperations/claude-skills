@@ -84,3 +84,7 @@ Connections use node names, never ids:
 1. `references/api_rules.md`: before any PUT, when an expression in an HTTP Request body fails, or when you need a retry loop or stored state.
 2. `references/node-types.md`: when you build a node that has no snippet, or a parameter in a snippet is unclear.
 3. `references/nodes/`: always, before you build any node.
+
+---
+
+Made by AIforOperations (https://aiforoperations.io).

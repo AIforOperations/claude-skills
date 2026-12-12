@@ -1,6 +1,6 @@
 # Claude Code skills
 
-Skills we use in real client work, cleaned up for anyone to use with [Claude Code](https://claude.com/claude-code) and other agents that read Agent Skills (`SKILL.md`).
+Made by [AIforOperations](https://aiforoperations.io). Skills we use in real client work, cleaned up for anyone to use with [Claude Code](https://claude.com/claude-code) and other agents that read Agent Skills (`SKILL.md`).
 
 ## Skills
 

@@ -57,3 +57,7 @@ Read `references/image_prompts.md` and the ad. Write 8 to 12 prompts to `05_imag
 2. Do not copy a Reddit post into an ad as if it were the ad's own story, and never name a real Reddit user in an ad.
 3. Claims: only what `product.md` allows. No cure or treatment claims for a disease, no invented studies, experts, testimonials or numbers. A fictional narrator needs a dramatization line. Ads must follow the ad platform's policies and endorsement law.
 4. Read each reference file fresh at its stage. Do not work from memory of an earlier run.
+
+---
+
+Made by AIforOperations (https://aiforoperations.io).
