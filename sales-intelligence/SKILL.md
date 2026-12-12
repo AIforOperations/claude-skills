@@ -1,5 +1,5 @@
 ---
-name: sales_intelligence
+name: sales-intelligence
 description: Research a prospect company before a sales call or proposal. Finds their real operational problems (negative reviews, gaps in their website and channels, sector benchmarks), maps each problem to a service you sell, and writes a call-prep brief with positioning and discovery questions. Use before any sales or discovery call, or when asked to "research this company" for sales.
 argument-hint: <business url or name> [what you sell] [minutes until the call]
 allowed-tools: Bash, Read, Write, WebFetch, WebSearch, ToolSearch, Agent
@@ -18,7 +18,13 @@ Ask (or infer from `$ARGUMENTS`) how the output will be used:
 Run these at the same time, not one after another:
 
 1. **Their website:** fetch home, /about, /services and /contact. Note what they sell, branches and locations, team size signals, and every gap you can see (no online ordering, no chat or WhatsApp, contact form only, no booking, a stale blog). Gaps are problems you may fix.
-2. **Maps and reviews:** pull Google Maps data through Apify with curl (`APIFY_API_TOKEN` from the workspace `.env`; never commit it). Keep spend under about $1.50 and report it. Get branches, ratings, review counts, popular times and the **text of negative reviews**, which is the most useful input. FAST MODE: if Apify has not returned in about 5 minutes, continue without it and use web search for review text.
+2. **Maps and reviews:** pull Google Maps data with the Apify actor `compass~crawler-google-places` (`APIFY_API_TOKEN` from the workspace `.env`; never commit it). Keep spend under about $1.50 and report it:
+   ```bash
+   curl -sS -X POST "https://api.apify.com/v2/acts/compass~crawler-google-places/run-sync-get-dataset-items?timeout=300" \
+     -H "Authorization: Bearer $APIFY_API_TOKEN" -H "Content-Type: application/json" \
+     -d '{"searchStringsArray":["<business name>"],"locationQuery":"<city, country>","maxCrawledPlacesPerSearch":5,"maxReviews":40,"reviewsSort":"lowestRanking","language":"en"}'
+   ```
+   The caps (5 places, 40 reviews each) hold the cost. Raise them only when the user agrees to the extra spend. Get branches, ratings, review counts, popular times and the **text of negative reviews**, which is the most useful input. FAST MODE: if Apify has not returned in about 5 minutes, continue without it and use web search for review text.
 3. **Company research agent** (a cheaper model, free tools only): company profile, leadership names and roles, online presence (shop, chat, WhatsApp), socials and how often they post, open roles (hiring shows problems and growth), revenue signals, recent news and awards. Cite each fact and tag it HARD (sourced) or EST (estimate).
 4. **Benchmark agent** (a cheaper model, free tools only): sector order value, margins, enquiry volume, response-time norms, staffing costs and channel stats (for example, the share of sector revenue that comes through WhatsApp or online). Give low, base and high, each with a source URL and a HARD or EST tag. FULL MODE only; skip it in FAST MODE unless the pitch depends on a number.
 

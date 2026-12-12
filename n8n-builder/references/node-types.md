@@ -1,4 +1,4 @@
-# n8n Node Types — Parameters Reference
+# n8n Node Types: Parameters Reference
 
 ## Node Structure
 
@@ -25,10 +25,10 @@
   "mode": "runOnceForAllItems"
 }
 ```
-- `$input.first().json` — first item
-- `$('NodeName').all()` — all items from named node
-- `$input.item.json.index || 0` — current item index
-- **CRITICAL:** If JS contains `!` (like `!=`), write it to `/tmp/filename.js` and read it back — Python string escaping turns `!` into `\!` inside n8n
+- `$input.first().json`: first item
+- `$('NodeName').all()`: all items from named node
+- `$input.item.json.index || 0`: current item index
+- **CRITICAL:** If JS contains `!` (like `!=`), write it to `/tmp/filename.js` and read it back: Python string escaping turns `!` into `\!` inside n8n
 
 ---
 
@@ -47,10 +47,10 @@
 }
 ```
 **Expression syntax rules:**
-- WORKING: `={{ ({ key: value }) }}` — object in parens, no JSON.stringify
-- BROKEN: `={{ JSON.stringify({...}) }}` — causes "invalid syntax"
-- BROKEN: `={{ }}` embedded inside static JSON body — doesn't evaluate
-- Cross-node ref inside body: `$item(0).$node["NodeName"].json.field` — NOT `$('NodeName').first()`
+- WORKING: `={{ ({ key: value }) }}`: object in parens, no JSON.stringify
+- BROKEN: `={{ JSON.stringify({...}) }}`: causes "invalid syntax"
+- BROKEN: `={{ }}` embedded inside static JSON body: doesn't evaluate
+- Cross-node ref inside body: `$item(0).$node["NodeName"].json.field`: NOT `$('NodeName').first()`
 
 ---
 

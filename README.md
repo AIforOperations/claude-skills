@@ -1,38 +1,58 @@
-# Claude Code Skills
+# Claude Code skills
 
-Production-tested skills for [Claude Code](https://claude.ai/claude-code). Drop into your `.claude/skills/` directory and go.
+Skills we use in real client work, cleaned up for anyone to use with [Claude Code](https://claude.com/claude-code) and other agents that read Agent Skills (`SKILL.md`).
 
-## Available Skills
+## Skills
 
-| Skill | Description |
+| Skill | What it does |
 |---|---|
-| [n8n-builder](n8n-builder/) | Build, deploy, and manage n8n workflows via the REST API. Includes 89 pre-built node snippets, a deploy script, and API rules. |
-| [sales_intelligence](sales_intelligence/) | Research a prospect before a sales call: negative reviews, website gaps and sector benchmarks, each mapped to what you sell, written up as a one-page call brief with discovery questions. |
-| [reddit-to-ad-copy](reddit-to-ad-copy/) | Scrape Reddit via Apify, generate ad concepts through a Concept Engine, and write full Native MSL Facebook ad copy. Includes headline and image prompt generation. |
+| [sales-intelligence](sales-intelligence/) | Researches a prospect before a sales call: bad reviews, website gaps and sector numbers, each matched to what you sell, in a one-page call brief with discovery questions. |
+| [n8n-builder](n8n-builder/) | Builds, deploys and fixes n8n workflows through the n8n API, from 89 tested node snippets. Includes a deploy script and the API rules that break most builds. |
+| [reddit-to-ad-copy](reddit-to-ad-copy/) | Scrapes Reddit with Apify for the exact words your audience uses, then writes ad concepts, a long-form story ad, headlines and image prompts from them. |
 
-## Installation
+## Install
+
+All skills, with the [skills](https://skills.sh) CLI:
 
 ```bash
-git clone https://github.com/AIforOperations/claude-skills && cp -r claude-skills/sales_intelligence ~/.claude/skills/
+npx skills add AIforOperations/claude-skills
 ```
 
-Swap `sales_intelligence` for any skill folder above. Use `.claude/skills/` inside a project instead of `~/.claude/skills/` to keep a skill to that project. Then ask Claude Code, for example: "research acme.com before my sales call".
+One skill:
 
-## What are Claude Code skills?
+```bash
+npx skills add AIforOperations/claude-skills --skill sales-intelligence
+```
 
-Skills are markdown files that teach Claude Code domain-specific knowledge and workflows. When you invoke a skill (e.g., `/n8n-workflow`), Claude loads the skill file and its references, giving it the context to perform specialized tasks without you explaining the details every time.
+Or copy a folder by hand into `~/.claude/skills/` (all projects) or `.claude/skills/` (one project):
 
-Each skill in this repo includes:
-- **SKILL.md** - the main skill file with frontmatter, loaded by Claude Code
-- **references/** - supporting docs, scripts, and templates the skill pulls in as needed
+```bash
+git clone https://github.com/AIforOperations/claude-skills && cp -r claude-skills/sales-intelligence ~/.claude/skills/
+```
 
-## Contributing
+Then ask Claude Code in plain words, for example "research acme.com before my sales call". The skill loads by itself.
 
-Found a bug or want to add a skill? Open an issue or PR.
+## What each skill needs
+
+| Skill | Keys (environment variables) |
+|---|---|
+| sales-intelligence | `APIFY_API_TOKEN`, optional, for review scraping |
+| n8n-builder | `N8N_BASE_URL`, `N8N_API_KEY` |
+| reddit-to-ad-copy | `APIFY_TOKEN` (or `APIFY_API_TOKEN`) |
+
+No skill stores a key in its files. Each reads keys from your environment or `.env`.
+
+## How a skill is laid out
+
+1. `SKILL.md`: the workflow, with a short description that tells the agent when to use it.
+2. `references/`: longer rules and examples, read only when a step needs them.
+3. `scripts/`: code the skill runs.
 
 ## About
 
 Built by [AIforOperations](https://aiforoperations.io). We build AI systems for small businesses and show each one working at [aiforoperations.io/work](https://aiforoperations.io/work). Free n8n templates: [AIforOperations/n8n-workflows](https://github.com/AIforOperations/n8n-workflows).
+
+Issues and pull requests are welcome.
 
 ## License
 

@@ -1,129 +1,86 @@
 ---
 name: n8n-builder
-description: Build, deploy, and manage n8n workflows via the REST API. Use when asked to create, update, debug, or activate n8n workflows.
-allowed-tools: Bash, Read, Write, Edit
+description: Build, deploy, update, debug and activate n8n workflows through the n8n REST API, using a library of tested node snippets. Use when asked to create or change an n8n workflow, wire nodes, fix a failed execution, or turn an automation idea into a working n8n workflow.
+allowed-tools: Bash, Read, Write, Edit, Glob
 ---
 
-# n8n Workflow Skill
+# n8n builder
 
-Build, deploy, and manage n8n workflows entirely through the API using pre-built node snippets and battle-tested patterns.
+Build workflow JSON from tested node snippets, deploy it with the API, and verify it.
 
-## Setup
+## Setup (once per machine)
 
-Before first use, fill in your instance details below. Get your API key from n8n Settings > API.
+The deploy script and all API calls read these environment variables. Never write a key into this skill or into a workflow file.
 
-- **URL:** `https://YOUR_INSTANCE.app.n8n.cloud`
-- **API Key:** `YOUR_API_KEY`
-- **Project ID:** `YOUR_PROJECT_ID` (optional, for multi-project instances)
+| Variable | What it is |
+|---|---|
+| `N8N_BASE_URL` | `https://<your-instance>/api/v1` |
+| `N8N_API_KEY` | n8n Settings > n8n API > Create an API key |
+| `N8N_PROJECT_ID` | optional, the project new workflows move to |
+| `N8N_WORKFLOW_INDEX` | optional, a markdown file the deploy script appends `| name | id |` rows to |
 
-### Credentials
+If `N8N_BASE_URL` or `N8N_API_KEY` is not set, tell the user which one is missing and stop.
 
-Map your credential aliases here. Get IDs from `GET /api/v1/credentials`.
+## Credentials
 
-| Alias | Credential Type | ID | Name |
-|---|---|---|---|
-| gmail | gmailOAuth2 | | |
-| sheets | googleSheetsOAuth2Api | | |
-| slack | slackOAuth2Api | | |
-| openai | openAiApi | | |
-| anthropic | anthropicApi | | |
-| telegram | telegramApi | | |
-| notion | notionApi | | |
+Snippets carry the placeholder `YOUR_CREDENTIAL_ID`. Find the real ids:
 
-Add rows as needed. The `name` field must match exactly what you named the credential in your n8n instance (Settings > Credentials). Node snippets in `./references/nodes/` use placeholder credentials — Claude swaps in your IDs from this table when building workflows.
+1. Try `GET /credentials`. Many n8n versions have no list endpoint and return 404 or 405.
+2. Then read the `credentials` blocks of an existing workflow that uses the same service (`GET /workflows?limit=50`, then `GET /workflows/{id}`).
+3. Else ask the user for the credential name and id (n8n UI > Credentials, the id is in the URL).
 
----
+Put the matching `id` and `name` into each node's `credentials` block. If a credential the workflow needs does not exist, tell the user to create it in the n8n UI. Do not invent one.
 
-## Quick Start: New Workflow
+## Build a new workflow
 
-1. Check `./references/nodes/` for pre-built node snippets. Copy, rename, set positions.
-2. Build the JSON (nodes array + connections object).
-3. Write to `/tmp/<name>.json`.
-4. Run: `bash ./references/deploy.sh /tmp/<name>.json`
-5. Done. Script handles POST, project transfer, verify, and index update.
+1. Glob `references/nodes/*.json`. If a snippet exists for a node type, copy it and change only name, position and parameters. Build from scratch only when no snippet exists.
+2. Write the workflow JSON (structure below) to a temp file.
+3. Deploy: `bash scripts/deploy.sh <file>.json`. It creates the workflow, moves it to `N8N_PROJECT_ID` if set, checks that the stored node count matches, and stops with the HTTP error if any step fails.
+4. Activate only when the user asks: `POST /workflows/{id}/activate`. Turn off with `POST /workflows/{id}/deactivate`.
+5. Save any new node type you built as `references/nodes/<node-name>.json`, with credentials set back to placeholders.
 
----
+## Change an existing workflow
 
-## Connection Format
+1. `GET /workflows/{id}`. Never edit from an old copy.
+2. Change only the nodes and connection entries the task needs.
+3. Build the PUT body from only `name`, `nodes`, `connections` and `settings`. Remove from `settings` the keys the API rejects (see `references/api_rules.md`). Sending the GET body back as it is fails on read-only fields such as `id`, `active` and `createdAt`.
+4. `PUT /workflows/{id}`, then `GET` again and confirm the change is there.
 
-```json
-"Source Name": { "main": [[{"node": "Target", "type": "main", "index": 0}]] }
-```
+## Debug a failed run
 
-- **Fan-out** (one source, multiple targets): `"main": [[{"node": "A", ...}, {"node": "B", ...}]]`
-- **Merge inputs**: source A connects with `"index": 0`, source B with `"index": 1`
-- **IF branching**: `"main": [ [true targets], [false targets] ]`
-- **AI sub-node**: `"ai_languageModel": [[{"node": "Model Name", "type": "ai_languageModel", "index": 0}]]`
-- **AI tool sub-node**: `"ai_tool": [[{"node": "Tool Name", "type": "ai_tool", "index": 0}]]`
+`GET /executions/{id}?includeData=true`. Without `includeData=true`, `data.resultData.runData` is empty. Find the first node with an error, fix it with the change steps above, and ask the user to run it again or trigger it yourself if it has a manual or webhook trigger.
 
----
-
-## Workflow JSON Structure
+## Workflow JSON
 
 ```json
 {
-  "name": "Workflow Name",
-  "nodes": [...],
-  "connections": {...},
-  "settings": { "executionOrder": "v1", "callerPolicy": "any" }
+  "name": "Clear descriptive name",
+  "nodes": [],
+  "connections": {},
+  "settings": { "executionOrder": "v1" }
 }
 ```
 
-- POST body must NOT include `active` field (read-only, use PATCH to activate)
-- Strip all settings keys except: `executionOrder`, `callerPolicy`, `saveDataSuccessExecution`, `errorWorkflow` (if exists)
-- Keys that MUST be removed before PUT: `binaryMode`, `availableInMCP`, `timeSavedMode`
+Connections use node names, never ids:
 
----
-
-## API Endpoints
-
-```
-POST   /api/v1/workflows              — create
-GET    /api/v1/workflows/{id}         — fetch (ALWAYS before PUT)
-PUT    /api/v1/workflows/{id}         — update
-PATCH  /api/v1/workflows/{id}         — activate/deactivate: { "active": true }
-PUT    /api/v1/workflows/{id}/transfer — move to project
-GET    /api/v1/executions/{id}?includeData=true — fetch execution data
-GET    /api/v1/credentials            — list all credentials
+```json
+"Source Name": { "main": [[{ "node": "Target", "type": "main", "index": 0 }]] }
 ```
 
----
+1. One source to many targets: put all targets in the same inner array.
+2. IF node: `"main": [[true targets], [false targets]]`.
+3. Merge node: first source uses `"index": 0`, second uses `"index": 1`.
+4. AI sub-nodes connect from the sub-node to the agent with type `ai_languageModel`, `ai_tool`, `ai_memory` or `ai_outputParser`.
 
 ## Rules
 
-- **GET before PUT** — never modify from cache, always fetch current version first
-- **Verify after PUT** — fetch again and confirm changes landed
-- Connections use node **NAMES**, never UUIDs
-- Prefer native platform nodes over HTTP Request (shows platform logos in the UI)
-- Code nodes with `!` characters: write JS to `/tmp/*.js` first, then read it back (Python string escaping turns `!` into `\!`)
-- `includeData=true` on execution fetches (without it, `data.resultData.runData` is null)
-- `callerPolicy` allowed values: `any`, `none`, `workflowsFromAList`, `workflowsFromSameOwner`
+1. Prefer the native node for a service over an HTTP Request node. The canvas then shows the service logo.
+2. No `active` field in a POST or PUT body. It is read-only; use the activate and deactivate endpoints.
+3. Write Code node JavaScript to a `.js` file first and read it into the JSON. Shell and Python quoting can turn `!` into `\!`.
+4. Give workflows plain names. No tags like `[DEMO]`.
 
----
+## References (read when the condition applies)
 
-## Expression Syntax (HTTP Request body)
-
-- WORKING: `={{ ({ key: value }) }}` — object in parens, no JSON.stringify
-- BROKEN: `={{ JSON.stringify({...}) }}` — causes "invalid syntax"
-- BROKEN: `={{ }}` embedded inside static JSON body — doesn't evaluate
-- Cross-node ref: `$item(0).$node["NodeName"].json.field`
-
----
-
-## Node Library
-
-Pre-built node snippets live in `./references/nodes/`. Each file is a ready-to-use JSON node object.
-
-**Mandatory workflow:**
-1. Before building any node, glob `./references/nodes/*.json` to see what's available.
-2. If the node type exists in the library, copy its JSON and customize (name, position, parameters). Do NOT write from scratch.
-3. If the node type does NOT exist in the library, build it from scratch.
-4. After the workflow is deployed, save any new node types you built to the library as `./references/nodes/<node-name>.json`.
-
----
-
-## Deep References (load only when needed)
-
-- `./references/patterns.md` — retry patterns, persistent state, expression gotchas
-- `./references/rules.md` — PUT/POST rules, settings whitelist, naming conventions
-- `./references/node-types.md` — parameter reference for common node types
+1. `references/api_rules.md`: before any PUT, when an expression in an HTTP Request body fails, or when you need a retry loop or stored state.
+2. `references/node-types.md`: when you build a node that has no snippet, or a parameter in a snippet is unclear.
+3. `references/nodes/`: always, before you build any node.
