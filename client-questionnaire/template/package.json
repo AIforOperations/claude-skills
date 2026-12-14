@@ -1,0 +1,45 @@
+{
+  "name": "client-questionnaire-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Client setup questionnaire site, generated from content/questionnaire.md",
+  "scripts": {
+    "encode": "node --experimental-strip-types scripts/encode_content.mjs",
+    "predev": "npm run encode",
+    "dev": "next dev",
+    "prebuild": "npm run encode",
+    "build": "next build",
+    "start": "next start",
+    "pretypecheck": "npm run encode",
+    "typecheck": "tsc --noEmit",
+    "prelint": "npm run encode",
+    "lint": "eslint .",
+    "pretest": "npm run encode",
+    "test": "vitest run",
+    "static_pdf": "node scripts/make_static_pdf.mjs",
+    "check_site": "node scripts/check_site.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.8.0",
+    "next": "^16.3.6",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.3",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.3.6",
+    "playwright": "^1.63.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.0.2"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "overrides": {
+    "zod": "^4.6.6"
+  }
+}

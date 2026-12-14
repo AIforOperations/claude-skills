@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+.vercel/
+.env
+.env*.local
+.env.vercel
+shots/
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+npm-debug.log*
+.data/
+src/content/questions.generated.ts
+src/content/questions.generated.json

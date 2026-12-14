@@ -1,0 +1,369 @@
+{
+  "title": "Setting up your WhatsApp assistant",
+  "byline": "Northwind x Example Trading LLC. For Jane Miller. Confidential.",
+  "intro": [
+    {
+      "type": "text",
+      "text": "Fill this in at your own pace on this page. It saves as you go, and you can download it as a PDF at the end. We need all of this to get started, so please complete every item. Anything unclear, ask us and our team will guide you."
+    },
+    {
+      "type": "labelled",
+      "label": "How this works.",
+      "text": "The assistant runs on accounts in Example Trading's name, so you own everything. Your team creates each account below with one company email (A0). After handover, you change the passwords and we are out."
+    }
+  ],
+  "sections": [
+    {
+      "key": "A",
+      "title": "Accounts and credentials",
+      "intro": [],
+      "items": [
+        {
+          "id": "a0",
+          "code": "A0",
+          "title": "One company email for all accounts",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Create one dedicated company email address, for example `assistant@<yourdomain.com>`, and use it to sign up for every account below. Give us access to that mailbox while we build. After handover, you change its password and keep full control."
+            }
+          ],
+          "fields": [
+            {
+              "type": "toggle",
+              "id": "a0_done",
+              "label": "Done",
+              "inlineText": {
+                "id": "a0_mailbox_address",
+                "label": "The mailbox address is"
+              }
+            },
+            {
+              "type": "text",
+              "id": "a0_mailbox_password",
+              "label": "The mailbox password",
+              "required": true,
+              "secret": true,
+              "short": true
+            }
+          ]
+        },
+        {
+          "id": "a1",
+          "code": "A1",
+          "title": "WhatsApp Business account",
+          "blocks": [
+            {
+              "type": "labelled",
+              "label": "What:",
+              "text": "the official WhatsApp Business API on a new number. This is the line the assistant answers from."
+            },
+            {
+              "type": "steps",
+              "label": "How:",
+              "items": [
+                "Start the Meta business verification now; it takes a few days.",
+                "Sign up at the provider with the A0 email and take the plan for one number.",
+                "Register the new number from A3 and connect it."
+              ]
+            },
+            {
+              "type": "labelled",
+              "label": "Good to know:",
+              "text": "messages the assistant starts use templates that Meta approves once. Free text is allowed in the 24 hours after a customer writes."
+            }
+          ],
+          "fields": [
+            {
+              "type": "toggle",
+              "id": "a1_verification_started",
+              "label": "Verification started"
+            },
+            {
+              "type": "toggle",
+              "id": "a1_account_created_number_connected",
+              "label": "Account created and number connected"
+            },
+            {
+              "type": "text",
+              "id": "a1_signin",
+              "label": "Sign-in details (email and password)",
+              "required": true,
+              "secret": true
+            },
+            {
+              "type": "text",
+              "id": "a1_notes",
+              "label": "Anything to add",
+              "required": false
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "code": "A2",
+          "title": "Email through Resend",
+          "blocks": [
+            {
+              "type": "labelled",
+              "label": "What:",
+              "text": "the assistant sends order confirmations from a sub-domain of your own domain. Your existing mailboxes are not touched."
+            },
+            {
+              "type": "labelled",
+              "label": "Our proposal:",
+              "text": "the sub-domain `orders.<yourdomain.com>`, with one address on it:"
+            },
+            {
+              "type": "steps",
+              "items": [
+                "`hello@orders.<yourdomain.com>` → for confirmations and receipts"
+              ]
+            },
+            {
+              "type": "labelled",
+              "label": "How:",
+              "text": "sign up at resend.com with the A0 email. We add the sub-domain and send 3 DNS records to whoever manages your domain."
+            }
+          ],
+          "fields": [
+            {
+              "type": "toggle",
+              "id": "a2_account_created",
+              "label": "Account created"
+            },
+            {
+              "type": "text",
+              "id": "a2_address_name_different_proposal",
+              "label": "Address name, if different from our proposal",
+              "required": false
+            },
+            {
+              "type": "text",
+              "id": "a2_who_manages_domains_dns",
+              "label": "Who manages your domain's DNS records (name and contact)",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "code": "A3",
+          "title": "One new SIM and a spare phone",
+          "blocks": [
+            {
+              "type": "labelled",
+              "label": "Why:",
+              "text": "the assistant writes from this number. A new number keeps your existing numbers out of it."
+            }
+          ],
+          "fields": [
+            {
+              "type": "toggle",
+              "id": "a3_done",
+              "label": "Done",
+              "inlineText": {
+                "id": "a3_number",
+                "label": "The number is"
+              }
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "code": "A4",
+          "title": "Instagram, if you need it",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Only needed when customers write to you on Instagram. Your decision is C3."
+            }
+          ],
+          "fields": [
+            {
+              "type": "toggle",
+              "id": "a4_not_needed",
+              "label": "Not needed",
+              "group": "a4"
+            },
+            {
+              "type": "toggle",
+              "id": "a4_done",
+              "label": "Done",
+              "group": "a4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "B",
+      "title": "Data to hand over",
+      "intro": [
+        {
+          "type": "text",
+          "text": "Upload these files here, in any format. We map the columns."
+        }
+      ],
+      "items": [
+        {
+          "id": "b1",
+          "code": "B1",
+          "title": "Product list",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Code, description, unit, price, and whether it is in stock."
+            }
+          ],
+          "fields": [
+            {
+              "type": "toggle",
+              "id": "b1_shared_northwind",
+              "label": "Shared with Northwind"
+            }
+          ],
+          "upload": "main"
+        },
+        {
+          "id": "b2",
+          "code": "B2",
+          "title": "The messages you send to customers today",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Paste your wording for each one you have. Leave a box empty and we draft that message for you."
+            }
+          ],
+          "fields": [
+            {
+              "type": "boxes",
+              "id": "b2",
+              "boxes": [
+                {
+                  "id": "b2_01",
+                  "label": "The greeting"
+                },
+                {
+                  "id": "b2_02",
+                  "label": "The order confirmation"
+                },
+                {
+                  "id": "b2_03",
+                  "label": "The out-of-stock reply"
+                }
+              ]
+            }
+          ],
+          "upload": "optional"
+        },
+        {
+          "id": "b3",
+          "code": "B3",
+          "title": "Opening hours",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "When should the assistant hand over to a person, and to whom?"
+            }
+          ],
+          "fields": [
+            {
+              "type": "text",
+              "id": "b3_answer",
+              "label": "Answer",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": "b4",
+          "code": "B4",
+          "title": "Your logo",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A PNG or JPG, for the sign-in page of your dashboard."
+            }
+          ],
+          "fields": [],
+          "upload": "main"
+        }
+      ]
+    },
+    {
+      "key": "C",
+      "title": "How you want it to work",
+      "intro": [
+        {
+          "type": "text",
+          "text": "We set these as defaults you can change any time in Settings."
+        }
+      ],
+      "items": [
+        {
+          "id": "c1",
+          "code": "C1",
+          "title": "Tone",
+          "ordinal": 1,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "formal or friendly? Arabic, English, or both?"
+            }
+          ],
+          "fields": [
+            {
+              "type": "text",
+              "id": "c1",
+              "label": "",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "code": "C2",
+          "title": "Escalation",
+          "ordinal": 2,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "which questions must always go to a person?"
+            }
+          ],
+          "fields": [
+            {
+              "type": "text",
+              "id": "c2",
+              "label": "",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "code": "C3",
+          "title": "Instagram",
+          "ordinal": 3,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "needed from day one, useful later, or not needed? If needed, see A4."
+            }
+          ],
+          "fields": [
+            {
+              "type": "text",
+              "id": "c3",
+              "label": "",
+              "required": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "closing": ["That is everything. Once every item is done, download the PDF and send it to us. We look forward to setting the assistant up on your accounts and handing it over to you."],
+  "footer": "Onboarding by Northwind, October 2026. Confidential."
+}

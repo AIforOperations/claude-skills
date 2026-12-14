@@ -1,0 +1,16 @@
+{
+  "slug": "example",
+  "wordmark": "Onboarding by Northwind",
+  "team": "Northwind",
+  "client": "Example Trading LLC",
+  "byline": "Northwind x Example Trading LLC. For Jane Miller. Confidential.",
+  "month": "October 2026",
+  "site_url": "https://example-setup.vercel.app",
+  "time_zone": "UTC",
+  "confidential": true,
+  "password_hint": "Enter the password Northwind shared with you.",
+  "blank_omit": [
+    "Fill this in at your own pace on this page. It saves as you go, and you can download it as a PDF at the end.",
+    "Confidential."
+  ]
+}

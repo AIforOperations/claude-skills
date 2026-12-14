@@ -6,6 +6,8 @@ Made by [AIforOperations](https://aiforoperations.io). Skills we use in real cli
 
 | Skill | What it does |
 |---|---|
+| [visual-feedback](visual-feedback/) | Click anywhere on an HTML page and leave a comment, like in Figma or Google Docs. Claude reads every comment, makes the fixes and hands back a clean page. Runs on your own computer. |
+| [client-questionnaire](client-questionnaire/) | Turns a list of questions into a password-protected website your client fills in, with autosave, a progress bar, file uploads and a PDF. Your team reads the answers on a private page. |
 | [sales-intelligence](sales-intelligence/) | Researches a prospect before a sales call: bad reviews, website gaps and sector numbers, each matched to what you sell, in a one-page call brief with discovery questions. |
 | [n8n-builder](n8n-builder/) | Builds, deploys and fixes n8n workflows through the n8n API, from 89 tested node snippets. Includes a deploy script and the API rules that break most builds. |
 | [reddit-to-ad-copy](reddit-to-ad-copy/) | Scrapes Reddit with Apify for the exact words your audience uses, then writes ad concepts, a long-form story ad, headlines and image prompts from them. |
@@ -39,6 +41,8 @@ Then ask Claude Code in plain words, for example "research acme.com before my sa
 | sales-intelligence | `APIFY_API_TOKEN`, optional, for review scraping |
 | n8n-builder | `N8N_BASE_URL`, `N8N_API_KEY` |
 | reddit-to-ad-copy | `APIFY_TOKEN` (or `APIFY_API_TOKEN`) |
+| visual-feedback | None. Python 3, plus Node and Playwright |
+| client-questionnaire | None to try it locally. A Vercel account to put it online |
 
 No skill stores a key in its files. Each reads keys from your environment or `.env`.
 
